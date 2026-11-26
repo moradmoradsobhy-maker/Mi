@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORAD - Jeu Éducatif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MORAD</h1>
+        <p class="subtitle">Unité 6 : Le diagramme en boîte (Niveau A2)</p>
+    </header>
+
+    <main id="game-container">
+        <!-- شاشة البداية / ملخص الدرس -->
+        <section id="lesson-screen" class="card active">
+            <h2>📚 Leçon : Le diagramme en boîte</h2>
+            <div class="lesson-box">
+                <p>Pour tracer un <strong>diagramme en boîte</strong>, on utilise <strong>5 valeurs clés</strong> (après avoir rangé les données dans l'ordre croissant) :</p>
+                <ul>
+                    <li><strong>Le minimum :</strong> la plus petite valeur.</li>
+                    <li><strong>Q1 (Premier quartile) :</strong> la médiane de la moitié inférieure.</li>
+                    <li><strong>La médiane (Q2) :</strong> la valeur au centre des données.</li>
+                    <li><strong>Q3 (Troisième quartile) :</strong> la médiane de la moitié supérieure.</li>
+                    <li><strong>Le maximum :</strong> la plus grande valeur.</li>
+                </ul>
+                <div class="box-plot-visual">
+                    <div class="whisker-left"><span>Min</span></div>
+                    <div class="box-left"><span>Q1</span></div>
+                    <div class="box-right"><span>Médiane</span></div>
+                    <div class="whisker-right"><span>Q3</span><span>Max</span></div>
+                </div>
+            </div>
+            <button id="start-btn" class="btn primary-btn">Commencer le Quiz ⚽</button>
+        </section>
+
+        <!-- شاشة الأسئلة -->
+        <section id="quiz-screen" class="card hidden">
+            <div class="status-bar">
+                <span id="question-counter">Question 1 / 8</span>
+                <span id="score-display">Score : 0</span>
+            </div>
+
+            <div class="question-type-badge" id="q-type">CHOISIS</div>
+            <h3 id="question-text">Question ici...</h3>
+            
+            <!-- منطقة الرسم التوضيحي لبعض الأسئلة -->
+            <div id="visual-aid" class="hidden"></div>
+
+            <!-- منطقة الإجابات (اختياري أو أكمل) -->
+            <div id="options-container"></div>
+            
+            <div id="input-container" class="hidden">
+                <input type="text" id="complete-input" placeholder="Écris ta réponse ici..." autocomplete="off">
+                <button id="submit-complete-btn" class="btn primary-btn">Valider</button>
+            </div>
+
+            <!-- أزرار المساعدة المطلوبة -->
+            <div class="help-controls">
+                <button id="support-btn" class="btn support-btn">🆘 SUPPORT</button>
+                <button id="mmark-btn" class="btn mmark-btn">🧠 الاستشارة M.MARK</button>
+            </div>
+
+            <!-- صندوق عرض المساعدة -->
+            <div id="help-box" class="help-box hidden"></div>
+
+            <!-- شاشة النتيجة الفورية (مانشستر يونايتد / مانشستر سيتي) -->
+            <div id="feedback-overlay" class="feedback-overlay hidden">
+                <div class="feedback-content">
+                    <div id="team-badge" class="team-badge"></div>
+                    <h2 id="feedback-title">CORRECT RÉPONSE</h2>
+                    <p id="feedback-explanation"></p>
+                    <button id="next-btn" class="btn primary-btn">Question Suivante ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة النهاية -->
+        <section id="end-screen" class="card hidden">
+            <h2>🏆 Fin de la leçon !</h2>
+            <p id="final-score-text">Ton score est de 0 / 8</p>
+            <button id="restart-btn" class="btn primary-btn">Rejouer 🔄</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+              </html>
+              
